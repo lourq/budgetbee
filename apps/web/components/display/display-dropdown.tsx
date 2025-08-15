@@ -2,6 +2,7 @@
 
 import { display_fields, useFilterStore } from "@/lib/store";
 import { SlidersHorizontal } from "lucide-react";
+import React from "react";
 import { Button } from "../ui/button";
 import { Label } from "../ui/label";
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
@@ -14,7 +15,7 @@ import {
 } from "../ui/select";
 import { Separator } from "../ui/separator";
 import { Toggle } from "../ui/toggle";
-import React from "react";
+import { icons } from "../../lib/icons";
 
 export function DisplayDropdown() {
     const pageCount = useFilterStore(s => s.display_page_size);
@@ -58,16 +59,26 @@ export function DisplayDropdown() {
                 </div>
                 <Separator />
                 <div className="flex flex-col gap-2">
-                    <Label className="text-muted-foreground">Toggle fields</Label>
+                    <Label className="text-muted-foreground">
+                        Toggle fields
+                    </Label>
                     <div className="flex flex-wrap gap-2">
                         {display_fields.map((f, i) => (
                             <Toggle
                                 key={i}
                                 variant="outline"
                                 size="sm"
+                                className="px-2"
                                 pressed={columnVisibility[f.id]?.valueOf()}
-                                onPressedChange={e => { setColumnVisibility({ ...columnVisibility, [f.id]: e }) }}
-                            >
+                                onPressedChange={e => {
+                                    setColumnVisibility({
+                                        ...columnVisibility,
+                                        [f.id]: e,
+                                    });
+                                }}>
+                                {f.id === "amount" && <icons.amount />}
+                                {f.id === "transaction_date" && <icons.transaction_date />}
+                                {f.id === "status" && <icons.status />}
                                 {f.label}
                             </Toggle>
                         ))}
