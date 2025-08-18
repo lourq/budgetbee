@@ -1,8 +1,9 @@
+import { DeleteButton } from "@/components/delete-button";
 import { DisplayDropdown } from "@/components/display";
-import { EntriesTable } from "@/components/entries-table";
 import { FilterDialog } from "@/components/filter";
 import { FilterClear } from "@/components/filter/filter-clear";
 import { FilterPills } from "@/components/filter/filter-pills";
+import { EntriesTable } from "@/components/transactions-table";
 
 export default function Page() {
 	return (
@@ -14,7 +15,11 @@ export default function Page() {
 						<FilterClear />
 						<FilterPills />
 					</div>
-					<DisplayDropdown />
+
+					<div className="flex gap-2">
+						<DeleteButton />
+						<DisplayDropdown />
+					</div>
 				</div>
 			</div>
 

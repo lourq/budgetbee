@@ -1,19 +1,9 @@
-import { DisplayDropdown } from "@/components/display";
-import { FilterDialog } from "@/components/filter";
-import { FilterClear } from "@/components/filter/filter-clear";
-import { FilterPills } from "@/components/filter/filter-pills";
+import { TransactionBarChart } from "@/components/transaction-bar-chart";
 
 export default function Page() {
 	return (
 		<div>
-			<div className="flex items-start justify-between border-b p-2">
-				<div className="flex flex-wrap gap-2">
-					<FilterDialog />
-					<FilterClear />
-					<FilterPills />
-				</div>
-				<DisplayDropdown />
-			</div>
+			<TransactionBarChart />
 		</div>
 	);
 }

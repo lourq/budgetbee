@@ -206,7 +206,7 @@ export function TransactionDialog() {
 						</div>
 					</div>
 
-					<div className="space-y-2">
+					<div className="mt-4 space-y-2">
 						<Label htmlFor={nameId}>Title (optional)</Label>
 						<Input
 							id={nameId}

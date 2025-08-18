@@ -6,27 +6,13 @@ import {
 	CommandItem,
 	CommandList,
 } from "@/components/ui/command";
-import { db } from "@/lib/db";
+import { useCategories } from "@/lib/query";
 import { useFilterStore } from "@/lib/store";
-import { useQuery } from "@tanstack/react-query";
 import { LoaderIcon } from "lucide-react";
-import { toast } from "sonner";
 import { Checkbox } from "../ui/checkbox";
 
 export function CategoryFilter({ id }: { id: string }) {
-	const { data, isLoading } = useQuery({
-		queryKey: ["cat", "get"],
-		queryFn: async () => {
-			const res = await db.from("categories").select("*").order("name");
-			if (res.error) {
-				toast.error("Failed to get categories");
-				return;
-			}
-			console.log(res.data);
-			return res.data;
-		},
-	});
-
+	const { data, isLoading } = useCategories();
 	const stack = useFilterStore(s => s.filter_stack);
 	const toggle = useFilterStore(s => s.filter_toggle);
 

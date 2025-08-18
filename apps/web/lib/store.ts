@@ -135,7 +135,15 @@ export const useStore = create<Store>((set, get) => ({
 		}),
 }));
 
-export type DisplayFieldIds = "amount" | "name" | "transaction_date" | "status";
+export type DisplayFieldIds =
+	| "category_id"
+	| "name"
+	| "transaction_date"
+	| "created_at"
+	| "updated_at"
+	| "user_id"
+	| "status";
+
 export type DisplayFields = {
 	id: DisplayFieldIds;
 	label: string;
@@ -143,10 +151,14 @@ export type DisplayFields = {
 };
 
 export let display_fields: DisplayFields[] = [
-	{ id: "amount", label: "Amount", default: true },
-	{ id: "name", label: "Name", default: false },
-	{ id: "transaction_date", label: "Transaction date", default: false },
-	{ id: "status", label: "Status", default: false },
+	// { id: "amount", label: "Amount", default: true },
+	{ id: "name", label: "Title", default: true },
+	{ id: "category_id", label: "Category", default: true },
+	{ id: "transaction_date", label: "Transaction date", default: true },
+	{ id: "created_at", label: "Created", default: true },
+	{ id: "updated_at", label: "Last updated", default: true },
+	{ id: "status", label: "Status", default: true },
+	{ id: "user_id", label: "Creator", default: false },
 ];
 
 export type FilterState = Record<FilterFields, string[]>;
@@ -184,7 +196,9 @@ export type FilterStore = {
 	display_group_by: string;
 
 	display_visibility_state: VisibilityState;
+	display_row_selection_state: RowSelectionState;
 	set_display_visibility_state: OnChangeFn<VisibilityState>;
+	set_display_row_selection_state: OnChangeFn<RowSelectionState>;
 
 	apply_filter: (
 		query: PostgrestFilterBuilder<
@@ -194,6 +208,9 @@ export type FilterStore = {
 			any
 		>,
 	) => PostgrestFilterBuilder<{ PostgrestVersion: "12" }, any, any, any>;
+
+	settings_date_format: string;
+	settings_relative_dates: boolean;
 };
 
 export const useFilterStore = create<FilterStore>()(
@@ -250,7 +267,7 @@ export const useFilterStore = create<FilterStore>()(
 						q.not(
 							"category_id",
 							"in",
-							values.map(x => x.id).join(","),
+							"(" + values.map(x => x.id).join(",") + ")",
 						);
 					} else if (operation === "is empty") {
 						q.is("category_id", null);
@@ -265,7 +282,9 @@ export const useFilterStore = create<FilterStore>()(
 
 			display_page_size: "100",
 			display_group_by: "month",
+
 			display_visibility_state: {},
+			display_row_selection_state: {},
 
 			set_display_visibility_state: e => {
 				set(s => {
@@ -276,6 +295,19 @@ export const useFilterStore = create<FilterStore>()(
 					return { ...s, display_visibility_state: ns };
 				});
 			},
+
+			set_display_row_selection_state: e => {
+				set(s => {
+					const ns =
+						typeof e === "function" ?
+							e(s.display_row_selection_state)
+						:	e;
+					return { ...s, display_row_selection_state: ns };
+				});
+			},
+
+			settings_date_format: "MMM dd, yyyy",
+			settings_relative_dates: false,
 		}),
 		{ name: "tr::filters" },
 	),
