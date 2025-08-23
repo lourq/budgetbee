@@ -40,6 +40,7 @@ import axios from "axios";
 import React from "react";
 import { toast } from "sonner";
 import { columns } from "./columns";
+import { EditSheet } from "./edit-sheet";
 
 export function EntriesTable() {
     /** CLIENT STATES */
@@ -86,6 +87,13 @@ export function EntriesTable() {
     const [sorting, setSorting] = React.useState<SortingState>([]);
     const [columnFilters, setColumnFilters] =
         React.useState<ColumnFiltersState>([]);
+    const [isSheetOpen, setIsSheetOpen] = React.useState(false);
+    const [selectedTransaction, setSelectedTransaction] = React.useState(null);
+
+    const handleRowClick = (row) => {
+        setSelectedTransaction(row.original);
+        setIsSheetOpen(true);
+    };
 
     const table = useReactTable({
         data,
@@ -232,7 +240,15 @@ export function EntriesTable() {
                 </TableBody>
             </Table>
 
-        </div>
+            </div>
+            {selectedTransaction && (
+                <EditSheet
+                    open={isSheetOpen}
+                    onOpenChange={setIsSheetOpen}
+                    transaction={selectedTransaction}
+                />
+            )}
+        </>
     );
 }
 
@@ -278,75 +294,3 @@ function Sh() {
         </Sheet>
     )
 }
-
-/*
-{
-    const authData = authClient.useSession();
-
-    // @ts-ignore
-    const [pagination, setPaginantion] = React.useState<FilterState>({
-        page: 1,
-        page_size: 10,
-    });
-
-    const { data, isLoading } = useQuery<any>({
-        queryKey: ["tr", "get", filter_stack, pageSize],
-        queryFn: async () => {
-            if (!authData?.data?.user) return null;
-            const res = await applyFilter(
-                db.from("transactions").select("*").order("transaction_date", {
-                    ascending: false,
-                }),
-            );
-
-            console.log(res.data);
-            if (res.error) {
-                toast.error("Failed to fetch transactions");
-                return null;
-            }
-            console.log(res.data);
-            return {
-                page: 1,
-                page_size: 10,
-                total: res.data.length,
-                has_prev: false,
-                has_next: false,
-                data: res.data,
-            };
-        },
-        enabled: !!authData?.data?.user,
-    });
-
-    const tableData = React.useMemo(() => {
-        if (isLoading) return Array(pagination.page_size || 10).fill({});
-        if (!data || !data?.data) return [];
-        return data.data;
-    }, [isLoading, data, pagination.page_size]);
-
-    const tableColumns = React.useMemo(
-        () =>
-            isLoading ?
-                columns.map(c => ({
-                    ...c,
-                    cell: () => <Skeleton className="my-2 h-4 w-full" />,
-                }))
-                : columns,
-        [isLoading],
-    );
-
-    return (
-        <React.Fragment>
-            <DataTable
-                data={tableData}
-                columns={tableColumns}
-                pagination={{
-                    page: data?.page ?? 1,
-                    page_size: data?.page_size ?? 10,
-                    total: data?.total ?? 0,
-                    has_prev: data?.has_prev ?? false,
-                    has_next: data?.has_next ?? false,
-                }}
-            />
-        </React.Fragment>
-    );
-}*/

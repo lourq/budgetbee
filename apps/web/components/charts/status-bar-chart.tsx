@@ -32,7 +32,7 @@ import {
 } from "date-fns";
 import { LoaderCircle, Settings2 } from "lucide-react";
 import * as React from "react";
-import { Bar, BarChart, CartesianGrid, XAxis } from "recharts";
+import { Bar, BarChart, CartesianGrid, XAxis, YAxis, ReferenceLine } from "recharts";
 import { Button } from "../ui/button";
 import { Checkbox } from "../ui/checkbox";
 import { Label } from "../ui/label";
@@ -51,87 +51,18 @@ const chartConfig = {
     },
 } satisfies ChartConfig;
 
-const generateColor = (index: number) => {
-    const colors = [
-        "#60a5fa", // Blue
-        "#f87171", // Red
-        "#34d399", // Green
-        "#a78bfa", // Purple
-        "#fb923c", // Orange
-        "#f472b6", // Pink
-        "#2dd4bf", // Teal
-        "#818cf8", // Indigo
-        "#facc15", // Yellow
-        "#fb7185", // Rose
-        "#10b981", // Emerald
-        "#8b5cf6", // Violet
-        "#f59e0b", // Amber
-        "#22d3ee", // Cyan
-        "#e879f9", // Fuchsia
-        "#84cc16", // Lime
-        "#38bdf8", // Sky
-        "#94a3b8", // Slate
-        "#a8a29e", // Stone
-        "#a1a1aa", // Zinc
-    ];
-    return colors[index % colors.length];
+const statusColors: Record<"paid" | "pending" | "overdue", string> = {
+    paid: "#10b981",
+    pending: "#f59e0b",
+    overdue: "#ef4444",
 };
-
-// Light mode colors
-const lightColors = [
-    "#3b82f6", // Blue
-    "#ef4444", // Red
-    "#10b981", // Green
-    "#8b5cf6", // Purple
-    "#f97316", // Orange
-    "#ec4899", // Pink
-    "#14b8a6", // Teal
-    "#6366f1", // Indigo
-    "#eab308", // Yellow
-    "#f43f5e", // Rose
-    "#059669", // Emerald
-    "#7c3aed", // Violet
-    "#d97706", // Amber
-    "#0891b2", // Cyan
-    "#c026d3", // Fuchsia
-    "#65a30d", // Lime
-    "#0284c7", // Sky
-    "#475569", // Slate
-    "#57534e", // Stone
-    "#52525b", // Zinc
-];
-
-// Dark mode colors
-const darkColors = [
-    "#60a5fa", // Blue
-    "#f87171", // Red
-    "#34d399", // Green
-    "#a78bfa", // Purple
-    "#fb923c", // Orange
-    "#f472b6", // Pink
-    "#2dd4bf", // Teal
-    "#818cf8", // Indigo
-    "#facc15", // Yellow
-    "#fb7185", // Rose
-    "#10b981", // Emerald
-    "#8b5cf6", // Violet
-    "#f59e0b", // Amber
-    "#22d3ee", // Cyan
-    "#e879f9", // Fuchsia
-    "#84cc16", // Lime
-    "#38bdf8", // Sky
-    "#94a3b8", // Slate
-    "#a8a29e", // Stone
-    "#a1a1aa", // Zinc
-];
 
 type TransactionDistribution = {
     day: string;
     debit: number;
     credit: number;
     balance: number;
-    name: string;
-    category_id: string;
+    status: "paid" | "pending" | "overdue";
 };
 
 const periodOptions = [
@@ -191,30 +122,19 @@ export function StatusBarChart() {
         },
     });
 
-    const categories = React.useMemo(() => ["paid", "pending", "overdue"], []);
+    const statuses = React.useMemo(() => ["paid", "pending", "overdue"], []);
 
     const chartData: Record<string, string | number>[] = React.useMemo(() => {
-        if (!data || !categories) return [];
+        if (!data || !statuses) return [];
 
         const startDate = new Date(start_date);
         const endDate = new Date(end_date);
-
-        const categoryMap: Record<string, string> = categories.reduce(
-            (acc, cat) => {
-                acc[cat] = cat;
-                return acc;
-            },
-            {} as Record<string, string>,
-        );
 
         const dataByDate: Record<string, Record<string, number>> = data.reduce(
             (acc, item) => {
                 const key = format(new Date(item.day), "yyyy-MM-dd");
                 if (!acc[key]) acc[key] = {};
-                const name =
-                    categoryMap[item.category_id] ||
-                    item.name ||
-                    "Uncategorized";
+                const name = item.status;
                 if (acc[key][name]) acc[key][name] += item[metric] || 0;
                 else acc[key][name] = item[metric] || 0;
                 return acc;
@@ -222,8 +142,8 @@ export function StatusBarChart() {
             {} as Record<string, Record<string, number>>,
         );
 
-        const allCategories = new Set<string>();
-        categories.forEach(cat => allCategories.add(cat));
+        const allStatuses = new Set<string>();
+        statuses.forEach(status => allStatuses.add(status));
 
         const days = Array.from(
             { length: differenceInDays(endDate, startDate) + 1 },
@@ -231,13 +151,13 @@ export function StatusBarChart() {
                 const day = addDays(startDate, i);
                 const dayKey = format(day, "yyyy-MM-dd");
                 let res: Record<string, any> = { day: dayKey };
-                allCategories.forEach(c => {
-                    res[c] = 0;
+                allStatuses.forEach(s => {
+                    res[s] = 0;
                 });
                 if (dataByDate[dayKey]) {
                     Object.entries(dataByDate[dayKey]).forEach(
-                        ([category, value]) => {
-                            res[category] = value;
+                        ([status, value]) => {
+                            res[status] = value;
                         },
                     );
                 }
@@ -245,7 +165,7 @@ export function StatusBarChart() {
             },
         );
         return days;
-    }, [data, categories, start_date, end_date, metric]);
+    }, [data, statuses, start_date, end_date, metric]);
 
     return (
         <Card className="py-0">
@@ -335,6 +255,11 @@ export function StatusBarChart() {
                             reverseStackOrder={reverse_order}
                         >
                             <CartesianGrid vertical={false} />
+                            <YAxis
+                                tickLine={false}
+                                axisLine={false}
+                                tickMargin={8}
+                                />
                             <XAxis
                                 dataKey="day"
                                 tickLine={false}
@@ -366,18 +291,19 @@ export function StatusBarChart() {
                                     />
                                 }
                             />
+                            <ReferenceLine y={0} strokeWidth={2} stroke="hsl(var(--primary))" />
 
-                            {categories.map((c, i) => {
+                            {statuses.map((status, i) => {
                                 return (
                                     <Bar
-                                        key={c}
-                                        name={c}
+                                        key={status}
+                                        name={status}
                                         stackId="a"
-                                        dataKey={c}
+                                        dataKey={status}
                                         radius={4}
                                         overflow="visible"
                                         className="stroke-card"
-                                        fill={generateColor(i + 1)}
+                                        fill={statusColors[status as keyof typeof statusColors]}
                                         strokeWidth={1}
                                     />
                                 );
