@@ -3,6 +3,7 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
     Sheet,
     SheetClose,
@@ -153,50 +154,58 @@ export function EntriesTable() {
         <div className="border-input rounded-md border">
             <Table>
                 <TableHeader className="bg-muted">
-                    {data &&
-                        table.getHeaderGroups().map(headerGroup => (
-                            <TableRow key={headerGroup.id}>
-                                {headerGroup.headers.map(header => {
-                                    return (
-                                        <TableHead
-                                            key={header.id}
-                                            className="not-last:border-r first:border-none">
-                                            {header.isPlaceholder ? null : (
-                                                flexRender(
-                                                    header.column.columnDef
-                                                        .header,
-                                                    header.getContext(),
-                                                )
-                                            )}
-                                        </TableHead>
-                                    );
-                                })}
-                            </TableRow>
-                        ))}
+                    {table.getHeaderGroups().map(headerGroup => (
+                        <TableRow key={headerGroup.id}>
+                            {headerGroup.headers.map(header => {
+                                return (
+                                    <TableHead
+                                        key={header.id}
+                                        className="not-last:border-r first:border-none">
+                                        {header.isPlaceholder ? null : (
+                                            flexRender(
+                                                header.column.columnDef
+                                                    .header,
+                                                header.getContext(),
+                                            )
+                                        )}
+                                    </TableHead>
+                                );
+                            })}
+                        </TableRow>
+                    ))}
                 </TableHeader>
                 <TableBody>
-                    {data && table.getRowModel().rows?.length ?
-                        table.getRowModel().rows.map(row => {
-                            return (
-                                <TableRow
-                                    key={row.id}
-                                    data-state={
-                                        row.getIsSelected() && "selected"
-                                    }>
-                                    {row.getVisibleCells().map(cell => (
-                                        <TableCell
-                                            className="not-last:border-r first:border-none"
-                                            key={cell.id}>
-                                            {flexRender(
-                                                cell.column.columnDef.cell,
-                                                cell.getContext(),
-                                            )}
-                                        </TableCell>
-                                    ))}
-                                </TableRow>
-                            );
-                        })
-                        : <TableRow>
+                    {isPending ? (
+                        [...Array(pageSize)].map((_, i) => (
+                            <TableRow key={i}>
+                                {[...Array(columns.length)].map((_, j) => (
+                                    <TableCell
+                                        key={j}
+                                        className="not-last:border-r first:border-none">
+                                        <Skeleton className="my-2 h-4 w-full" />
+                                    </TableCell>
+                                ))}
+                            </TableRow>
+                        ))
+                    ) : table.getRowModel().rows?.length ? (
+                        table.getRowModel().rows.map(row => (
+                            <TableRow
+                                key={row.id}
+                                data-state={row.getIsSelected() && "selected"}>
+                                {row.getVisibleCells().map(cell => (
+                                    <TableCell
+                                        className="not-last:border-r first:border-none"
+                                        key={cell.id}>
+                                        {flexRender(
+                                            cell.column.columnDef.cell,
+                                            cell.getContext(),
+                                        )}
+                                    </TableCell>
+                                ))}
+                            </TableRow>
+                        ))
+                    ) : (
+                        <TableRow>
                             <TableCell
                                 colSpan={columns.length}
                                 className="space-y-4 py-16 text-center">
@@ -219,7 +228,7 @@ export function EntriesTable() {
                                 </div>
                             </TableCell>
                         </TableRow>
-                    }
+                    )}
                 </TableBody>
             </Table>
 
