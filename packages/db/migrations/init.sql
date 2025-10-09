@@ -125,6 +125,7 @@ create table subscriptions (
 	logo_url varchar(255),
 	period subscription_period,
 	interval_in_days integer,
+    start_date date not null,
 	category_id uuid references categories (id) on delete set null,
 	user_id text references users (id) on delete cascade,
 	organization_id text references organizations (id) on delete cascade

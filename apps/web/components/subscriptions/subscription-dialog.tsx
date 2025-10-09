@@ -33,6 +33,8 @@ import { DatePicker } from "../date-picker";
 const schema = z.object({
 	title: z.string(),
 	amount: z.coerce.number(),
+	description: z.string().optional(),
+	logo_url: z.string().optional(),
 	period: z.enum([
 		"monthly",
 		"yearly",
@@ -130,6 +132,26 @@ export function SubscriptionDialog() {
 						<Input
 							id="title"
 							{...register("title")}
+							className="col-span-3"
+						/>
+					</div>
+					<div className="grid grid-cols-4 items-center gap-4">
+						<Label htmlFor="description" className="text-right">
+							Description
+						</Label>
+						<Input
+							id="description"
+							{...register("description")}
+							className="col-span-3"
+						/>
+					</div>
+					<div className="grid grid-cols-4 items-center gap-4">
+						<Label htmlFor="logo_url" className="text-right">
+							Logo URL
+						</Label>
+						<Input
+							id="logo_url"
+							{...register("logo_url")}
 							className="col-span-3"
 						/>
 					</div>
