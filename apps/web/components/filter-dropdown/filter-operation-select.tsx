@@ -4,7 +4,7 @@ import {
 	SelectItem,
 	SelectTrigger,
 	SelectValue,
-} from "@/components/ui/select";
+} from "@budgetbee/ui/core/select";
 import {
 	allowed_operations_map as availableOperations,
 	FilterOperations,

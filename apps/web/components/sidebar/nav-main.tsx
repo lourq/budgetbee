@@ -7,7 +7,7 @@ import {
 	SidebarMenu,
 	SidebarMenuButton,
 	SidebarMenuItem,
-} from "@/components/ui/sidebar";
+} from "@budgetbee/ui/core/sidebar";
 import { cn } from "@/lib/utils";
 import {
 	ArrowBigUp,

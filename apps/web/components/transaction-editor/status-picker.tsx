@@ -6,12 +6,12 @@ import {
 	CommandInput,
 	CommandItem,
 	CommandList,
-} from "@/components/ui/command";
+} from "@budgetbee/ui/core/command";
 import {
 	Popover,
 	PopoverContent,
 	PopoverTrigger,
-} from "@/components/ui/popover";
+} from "@budgetbee/ui/core/popover";
 import { useStore } from "@/lib/store";
 import { cn } from "@/lib/utils";
 import { CheckIcon } from "lucide-react";

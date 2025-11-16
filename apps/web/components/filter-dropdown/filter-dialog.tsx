@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import { Button } from "@budgetbee/ui/core/button";
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -10,7 +10,7 @@ import {
 	DropdownMenuSubContent,
 	DropdownMenuSubTrigger,
 	DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+} from "@budgetbee/ui/core/dropdown-menu";
 import { icons } from "@/lib/icons";
 import { useFilterStore } from "@/lib/store";
 import { ListFilterPlus } from "lucide-react";

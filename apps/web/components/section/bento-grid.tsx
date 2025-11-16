@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/button";
+import { Button } from "@budgetbee/ui/core/button";
 import { cn } from "@/lib/utils";
 import AnalyticsImg from "@/public/images/analytics.png";
 import EasyCollaborationImg from "@/public/images/easy_collaboration.png";

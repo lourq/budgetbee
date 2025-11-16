@@ -5,7 +5,7 @@ import {
 	CommandInput,
 	CommandItem,
 	CommandList,
-} from "@/components/ui/command";
+} from "@budgetbee/ui/core/command";
 import { useCategories } from "@/lib/query";
 import { useFilterStore } from "@/lib/store";
 import { LoaderIcon } from "lucide-react";

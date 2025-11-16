@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/button";
+import { Button } from "@budgetbee/ui/core/button";
 import { QueryEntry } from "@/lib/api";
 import { deleteEntryMutationFn } from "@/lib/query";
 import { useMutation, useQueryClient } from "@tanstack/react-query";

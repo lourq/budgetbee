@@ -1,4 +1,4 @@
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@budgetbee/ui/core/badge";
 import {
 	Command,
 	CommandEmpty,
@@ -6,12 +6,12 @@ import {
 	CommandInput,
 	CommandItem,
 	CommandList,
-} from "@/components/ui/command";
+} from "@budgetbee/ui/core/command";
 import {
 	Popover,
 	PopoverContent,
 	PopoverTrigger,
-} from "@/components/ui/popover";
+} from "@budgetbee/ui/core/popover";
 import { useLocalStorage } from "@/hooks/use-localstorage";
 import currenciesJson from "@/lib/currencies.json";
 import { useStore } from "@/lib/store";

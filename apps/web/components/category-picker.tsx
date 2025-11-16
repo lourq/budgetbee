@@ -1,4 +1,4 @@
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@budgetbee/ui/core/badge";
 import {
 	Command,
 	CommandGroup,
@@ -6,12 +6,12 @@ import {
 	CommandItem,
 	CommandList,
 	CommandSeparator,
-} from "@/components/ui/command";
+} from "@budgetbee/ui/core/command";
 import {
 	Popover,
 	PopoverContent,
 	PopoverTrigger,
-} from "@/components/ui/popover";
+} from "@budgetbee/ui/core/popover";
 import { useCategories, useCreateCategories } from "@/lib/query";
 import { useStore } from "@/lib/store";
 import { cn } from "@/lib/utils";

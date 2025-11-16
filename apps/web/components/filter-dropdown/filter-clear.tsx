@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import { Button } from "@budgetbee/ui/core/button";
 import { useFilterStore } from "@/lib/store";
 import { X } from "lucide-react";
 

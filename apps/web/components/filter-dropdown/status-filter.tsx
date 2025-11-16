@@ -6,7 +6,7 @@ import {
 	CommandInput,
 	CommandItem,
 	CommandList,
-} from "@/components/ui/command";
+} from "@budgetbee/ui/core/command";
 import { useFilterStore } from "@/lib/store";
 import { Checkbox } from "../ui/checkbox";
 

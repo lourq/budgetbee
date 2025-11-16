@@ -1,7 +1,7 @@
 "use client";
 
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Badge } from "@budgetbee/ui/core/badge";
+import { Button } from "@budgetbee/ui/core/button";
 import {
 	Card,
 	CardContent,
@@ -9,9 +9,9 @@ import {
 	CardFooter,
 	CardHeader,
 	CardTitle,
-} from "@/components/ui/card";
-import { authClient } from "@/lib/auth-client";
+} from "@budgetbee/ui/core/card";
 import { avatarUrl } from "@/lib/utils";
+import { authClient } from "@budgetbee/core/auth-client";
 import { useRouter } from "next/navigation";
 import React from "react";
 

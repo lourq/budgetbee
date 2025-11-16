@@ -4,7 +4,7 @@ import {
 	Popover,
 	PopoverContent,
 	PopoverTrigger,
-} from "@/components/ui/popover";
+} from "@budgetbee/ui/core/popover";
 import { icons } from "@/lib/icons";
 import { useFilterStore } from "@/lib/store";
 import { X } from "lucide-react";

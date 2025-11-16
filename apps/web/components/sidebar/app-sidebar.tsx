@@ -8,15 +8,15 @@ import {
 	CardDescription,
 	CardHeader,
 	CardTitle,
-} from "@/components/ui/card";
+} from "@budgetbee/ui/core/card";
 import {
 	Dialog,
 	DialogContent,
 	DialogHeader,
 	DialogTitle,
 	DialogTrigger,
-} from "@/components/ui/dialog";
-import { Separator } from "@/components/ui/separator";
+} from "@budgetbee/ui/core/dialog";
+import { Separator } from "@budgetbee/ui/core/separator";
 import {
 	Sidebar,
 	SidebarContent,
@@ -25,10 +25,10 @@ import {
 	SidebarMenu,
 	SidebarMenuButton,
 	SidebarMenuItem,
-} from "@/components/ui/sidebar";
-import { authClient } from "@/lib/auth-client";
+} from "@budgetbee/ui/core/sidebar";
 import { TUseSession } from "@/lib/query";
 import { useStore } from "@/lib/store";
+import { authClient } from "@budgetbee/core/auth-client";
 import Link from "next/link";
 import { NavMain } from "./nav-main";
 import { NavUser } from "./nav-user";

@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import { Button } from "@budgetbee/ui/core/button";
 import {
 	DropdownMenu,
 	DropdownMenuCheckboxItem,
@@ -9,7 +9,7 @@ import {
 	DropdownMenuLabel,
 	DropdownMenuSeparator,
 	DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+} from "@budgetbee/ui/core/dropdown-menu";
 import { useChartStore } from "@/lib/store";
 import {
 	addDays,
