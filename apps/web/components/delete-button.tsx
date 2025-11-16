@@ -1,5 +1,7 @@
 "use client";
 
+import { useDisplayStore, useStore } from "@/lib/store";
+import { getDb } from "@budgetbee/core/db";
 import {
 	Dialog,
 	DialogClose,
@@ -10,8 +12,6 @@ import {
 	DialogTitle,
 	DialogTrigger,
 } from "@budgetbee/ui/core/dialog";
-import { useDisplayStore, useStore } from "@/lib/store";
-import { getDb } from "@budgetbee/core/db";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Trash2 } from "lucide-react";
 import { toast } from "sonner";

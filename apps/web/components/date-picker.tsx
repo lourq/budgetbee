@@ -1,5 +1,6 @@
 "use client";
 
+import { cn } from "@/lib/utils";
 import { Button } from "@budgetbee/ui/core/button";
 import { Calendar } from "@budgetbee/ui/core/calendar";
 import {
@@ -18,7 +19,6 @@ import {
 	PopoverTrigger,
 } from "@budgetbee/ui/core/popover";
 import { Separator } from "@budgetbee/ui/core/separator";
-import { cn } from "@/lib/utils";
 import { addDays, format } from "date-fns";
 import { fzDatetime } from "fz-datetime";
 import { ChevronLeft } from "lucide-react";

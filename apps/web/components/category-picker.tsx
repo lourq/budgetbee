@@ -1,3 +1,6 @@
+import { useCategories, useCreateCategories } from "@/lib/query";
+import { useStore } from "@/lib/store";
+import { cn } from "@/lib/utils";
 import { Badge } from "@budgetbee/ui/core/badge";
 import {
 	Command,
@@ -12,9 +15,6 @@ import {
 	PopoverContent,
 	PopoverTrigger,
 } from "@budgetbee/ui/core/popover";
-import { useCategories, useCreateCategories } from "@/lib/query";
-import { useStore } from "@/lib/store";
-import { cn } from "@/lib/utils";
 import { useQueryClient } from "@tanstack/react-query";
 import { CheckIcon, Plus } from "lucide-react";
 import { Popover as PopoverPrimitive } from "radix-ui";

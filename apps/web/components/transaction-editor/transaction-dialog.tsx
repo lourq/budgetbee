@@ -3,6 +3,8 @@
 import { CategoryPicker } from "@/components/category-picker";
 import { DatePicker } from "@/components/date-picker";
 import { StatusBadgeProps } from "@/components/status-badge";
+import { useLocalStorage } from "@/hooks/use-localstorage";
+import { authClient } from "@budgetbee/core/auth-client";
 import { Badge } from "@budgetbee/ui/core/badge";
 import { Button } from "@budgetbee/ui/core/button";
 import {
@@ -21,8 +23,6 @@ import {
 	TooltipContent,
 	TooltipTrigger,
 } from "@budgetbee/ui/core/tooltip";
-import { useLocalStorage } from "@/hooks/use-localstorage";
-import { authClient } from "@budgetbee/core/auth-client";
 
 import currenciesJson from "@/lib/currencies.json";
 import { useStore } from "@/lib/store/store";

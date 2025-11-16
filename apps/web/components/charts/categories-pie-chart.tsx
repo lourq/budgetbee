@@ -1,6 +1,12 @@
 "use client";
 
-import { Card, CardContent, CardHeader, CardTitle } from "@budgetbee/ui/core/card";
+import { authClient } from "@budgetbee/core/auth-client";
+import {
+	Card,
+	CardContent,
+	CardHeader,
+	CardTitle,
+} from "@budgetbee/ui/core/card";
 import {
 	ChartConfig,
 	ChartContainer,
@@ -9,7 +15,6 @@ import {
 	ChartTooltip,
 	ChartTooltipContent,
 } from "@budgetbee/ui/core/chart";
-import { authClient } from "@budgetbee/core/auth-client";
 
 import { getColor } from "@/lib/hash";
 import {

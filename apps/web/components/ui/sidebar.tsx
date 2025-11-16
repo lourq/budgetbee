@@ -5,6 +5,8 @@ import { PanelLeftIcon } from "lucide-react";
 import { Slot as SlotPrimitive } from "radix-ui";
 import * as React from "react";
 
+import { useIsMobile } from "@/hooks/use-mobile";
+import { cn } from "@/lib/utils";
 import { Button } from "@budgetbee/ui/core/button";
 import { Input } from "@budgetbee/ui/core/input";
 import { Separator } from "@budgetbee/ui/core/separator";
@@ -22,8 +24,6 @@ import {
 	TooltipProvider,
 	TooltipTrigger,
 } from "@budgetbee/ui/core/tooltip";
-import { useIsMobile } from "@/hooks/use-mobile";
-import { cn } from "@/lib/utils";
 
 const SIDEBAR_COOKIE_NAME = "sidebar_state";
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7;

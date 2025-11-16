@@ -1,6 +1,7 @@
 "use client";
 
 import { CategoryPicker } from "@/components/category-picker";
+import { authClient } from "@budgetbee/core/auth-client";
 import { Button } from "@budgetbee/ui/core/button";
 import {
 	Dialog,
@@ -18,7 +19,6 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@budgetbee/ui/core/select";
-import { authClient } from "@budgetbee/core/auth-client";
 
 import { useStore } from "@/lib/store/store";
 import { getDb } from "@budgetbee/core/db";

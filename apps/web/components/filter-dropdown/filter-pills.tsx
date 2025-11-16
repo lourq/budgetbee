@@ -1,12 +1,12 @@
 "use client";
 
+import { icons } from "@/lib/icons";
+import { useFilterStore } from "@/lib/store";
 import {
 	Popover,
 	PopoverContent,
 	PopoverTrigger,
 } from "@budgetbee/ui/core/popover";
-import { icons } from "@/lib/icons";
-import { useFilterStore } from "@/lib/store";
 import { X } from "lucide-react";
 import React from "react";
 import { Button } from "../ui/button";

@@ -1,5 +1,9 @@
 "use client";
 
+import { TUseSession } from "@/lib/query";
+import { useStore } from "@/lib/store";
+import { avatarUrl } from "@/lib/utils";
+import { authClient } from "@budgetbee/core/auth-client";
 import { Avatar, AvatarFallback, AvatarImage } from "@budgetbee/ui/core/avatar";
 import {
 	DropdownMenu,
@@ -17,10 +21,6 @@ import {
 	useSidebar,
 } from "@budgetbee/ui/core/sidebar";
 import { Skeleton } from "@budgetbee/ui/core/skeleton";
-import { TUseSession } from "@/lib/query";
-import { useStore } from "@/lib/store";
-import { avatarUrl } from "@/lib/utils";
-import { authClient } from "@budgetbee/core/auth-client";
 import {
 	Activity,
 	ChevronsUpDown,
@@ -161,7 +161,7 @@ export function NavUser() {
 								</DropdownMenuItem>
 							}
 							<DropdownMenuItem asChild>
-								<Link href="/changelog">
+								<Link href="https://www.budget-bee.app/changelog">
 									<Logs />
 									Changelog
 								</Link>

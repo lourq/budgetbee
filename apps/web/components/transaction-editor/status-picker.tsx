@@ -1,4 +1,6 @@
 import { StatusBadge } from "@/components/status-badge";
+import { useStore } from "@/lib/store";
+import { cn } from "@/lib/utils";
 import {
 	Command,
 	CommandEmpty,
@@ -12,8 +14,6 @@ import {
 	PopoverContent,
 	PopoverTrigger,
 } from "@budgetbee/ui/core/popover";
-import { useStore } from "@/lib/store";
-import { cn } from "@/lib/utils";
 import { CheckIcon } from "lucide-react";
 import { Popover as PopoverPrimitive } from "radix-ui";
 

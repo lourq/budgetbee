@@ -1,5 +1,7 @@
 "use client";
 
+import { icons } from "@/lib/icons";
+import { useFilterStore } from "@/lib/store";
 import { Button } from "@budgetbee/ui/core/button";
 import {
 	DropdownMenu,
@@ -11,8 +13,6 @@ import {
 	DropdownMenuSubTrigger,
 	DropdownMenuTrigger,
 } from "@budgetbee/ui/core/dropdown-menu";
-import { icons } from "@/lib/icons";
-import { useFilterStore } from "@/lib/store";
 import { ListFilterPlus } from "lucide-react";
 import { nanoid } from "nanoid";
 import React from "react";

@@ -1,5 +1,8 @@
 "use client";
 
+import { useStore } from "@/lib/store";
+import { cn } from "@/lib/utils";
+import { authClient } from "@budgetbee/core/auth-client";
 import {
 	Card,
 	CardContent,
@@ -8,9 +11,6 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@budgetbee/ui/core/card";
-import { useStore } from "@/lib/store";
-import { cn } from "@/lib/utils";
-import { authClient } from "@budgetbee/core/auth-client";
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
 import { Check } from "lucide-react";

@@ -1,5 +1,6 @@
 "use client";
 
+import { authClient } from "@budgetbee/core/auth-client";
 import { Button } from "@budgetbee/ui/core/button";
 import {
 	Card,
@@ -11,7 +12,6 @@ import {
 } from "@budgetbee/ui/core/card";
 import { Input } from "@budgetbee/ui/core/input";
 import { Label } from "@budgetbee/ui/core/label";
-import { authClient } from "@budgetbee/core/auth-client";
 import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
 import React from "react";

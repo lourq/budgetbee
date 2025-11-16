@@ -1,3 +1,5 @@
+import { useCategories } from "@/lib/query";
+import { useFilterStore } from "@/lib/store";
 import {
 	Command,
 	CommandEmpty,
@@ -6,8 +8,6 @@ import {
 	CommandItem,
 	CommandList,
 } from "@budgetbee/ui/core/command";
-import { useCategories } from "@/lib/query";
-import { useFilterStore } from "@/lib/store";
 import { LoaderIcon } from "lucide-react";
 import { CategoryBadge } from "../category-badge";
 import { Checkbox } from "../ui/checkbox";

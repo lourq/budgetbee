@@ -1,3 +1,6 @@
+import { formatLowestUnitCurrency } from "@/lib/money-utils";
+import { polarClient } from "@/lib/polar";
+import { auth } from "@budgetbee/core/auth";
 import { Button } from "@budgetbee/ui/core/button";
 import {
 	Card,
@@ -7,9 +10,6 @@ import {
 	CardTitle,
 } from "@budgetbee/ui/core/card";
 import { Separator } from "@budgetbee/ui/core/separator";
-import { formatLowestUnitCurrency } from "@/lib/money-utils";
-import { polarClient } from "@/lib/polar";
-import { auth } from "@budgetbee/core/auth";
 import { type Checkout } from "@polar-sh/sdk/models/components/checkout.js";
 import { ArrowUpRight, Check } from "lucide-react";
 import { headers } from "next/headers";

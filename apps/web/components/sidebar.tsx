@@ -1,5 +1,6 @@
 "use client";
 
+import { useMediaQuery } from "@/hooks/use-media-query";
 import { Button } from "@budgetbee/ui/core/button";
 import {
 	ResizableHandle,
@@ -13,7 +14,6 @@ import {
 	SheetHeader,
 	SheetTrigger,
 } from "@budgetbee/ui/core/sheet";
-import { useMediaQuery } from "@/hooks/use-media-query";
 import { PanelLeft } from "lucide-react";
 import Link from "next/link";
 import React from "react";

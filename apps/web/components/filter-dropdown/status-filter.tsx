@@ -1,4 +1,5 @@
 import { StatusBadge } from "@/components/status-badge";
+import { useFilterStore } from "@/lib/store";
 import {
 	Command,
 	CommandEmpty,
@@ -7,7 +8,6 @@ import {
 	CommandItem,
 	CommandList,
 } from "@budgetbee/ui/core/command";
-import { useFilterStore } from "@/lib/store";
 import { Checkbox } from "../ui/checkbox";
 
 export function StatusFilter({ id }: { id: string }) {

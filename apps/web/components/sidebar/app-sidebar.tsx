@@ -3,6 +3,9 @@
 import * as React from "react";
 
 import { options, PricingCard } from "@/components/pricing";
+import { TUseSession } from "@/lib/query";
+import { useStore } from "@/lib/store";
+import { authClient } from "@budgetbee/core/auth-client";
 import {
 	Card,
 	CardDescription,
@@ -26,9 +29,6 @@ import {
 	SidebarMenuButton,
 	SidebarMenuItem,
 } from "@budgetbee/ui/core/sidebar";
-import { TUseSession } from "@/lib/query";
-import { useStore } from "@/lib/store";
-import { authClient } from "@budgetbee/core/auth-client";
 import Link from "next/link";
 import { NavMain } from "./nav-main";
 import { NavUser } from "./nav-user";

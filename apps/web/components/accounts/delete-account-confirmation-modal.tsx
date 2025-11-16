@@ -1,5 +1,6 @@
 "use client";
 
+import { authClient } from "@budgetbee/core/auth-client";
 import { Button } from "@budgetbee/ui/core/button";
 import {
 	Dialog,
@@ -13,7 +14,6 @@ import {
 } from "@budgetbee/ui/core/dialog";
 import { Input } from "@budgetbee/ui/core/input";
 import { Label } from "@budgetbee/ui/core/label";
-import { authClient } from "@budgetbee/core/auth-client";
 import Link from "next/link";
 import React from "react";
 
