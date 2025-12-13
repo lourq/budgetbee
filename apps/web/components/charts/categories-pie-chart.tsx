@@ -12,8 +12,6 @@ import {
 	ChartContainer,
 	ChartLegend,
 	ChartLegendContent,
-	ChartTooltip,
-	ChartTooltipContent,
 } from "@budgetbee/ui/core/chart";
 
 import { getColor } from "@/lib/hash";
@@ -40,6 +38,7 @@ type PieLabelProps = {
 	outerRadius: number;
 	percent: number;
 	name: string;
+	index: number;
 };
 
 type PieLabelLineProps = {
@@ -49,6 +48,7 @@ type PieLabelLineProps = {
 	innerRadius: number;
 	outerRadius: number;
 	percent: number;
+	index: number;
 };
 
 export function CategoriesPieChart() {
@@ -100,8 +100,18 @@ export function CategoriesPieChart() {
 	const [activeIdx, setActiveIdx] = React.useState<number | null>(null);
 
 	const label = React.useCallback(
-		({ cx, cy, midAngle, outerRadius, percent, name }: PieLabelProps) => {
+		({
+			cx,
+			cy,
+			midAngle,
+			outerRadius,
+			percent,
+			name,
+			index,
+		}: PieLabelProps) => {
 			if (percent < 0.02) return <></>;
+			if (activeIdx !== null && activeIdx !== index) return <></>;
+
 			const RADIAN = Math.PI / 180;
 			const radius = outerRadius + 30;
 			const x = cx + radius * Math.cos(-midAngle * RADIAN);
@@ -124,8 +134,16 @@ export function CategoriesPieChart() {
 	);
 
 	const labelLine = React.useCallback(
-		({ cx, cy, midAngle, outerRadius, percent }: PieLabelLineProps) => {
+		({
+			cx,
+			cy,
+			midAngle,
+			outerRadius,
+			percent,
+			index,
+		}: PieLabelLineProps) => {
 			if (percent < 0.02) return <></>;
+			if (activeIdx !== null && activeIdx !== index) return <></>;
 
 			const RADIAN = Math.PI / 180;
 			const radius1 = outerRadius + 5;
@@ -176,11 +194,8 @@ export function CategoriesPieChart() {
 							<p>No data available</p>
 						</div>
 					:	<PieChart>
-							<ChartTooltip
-								cursor={false}
-								content={<ChartTooltipContent hideLabel />}
-							/>
 							<Pie
+								isAnimationActive={false}
 								data={chartData}
 								dataKey="amount"
 								nameKey="name"
