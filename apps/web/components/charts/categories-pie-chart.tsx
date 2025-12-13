@@ -68,11 +68,33 @@ export function CategoriesPieChart() {
 		],
 		queryFn: async () => {
 			const db = await getDb();
+			const filters = serializeFilterStack(filterStack);
+
+			if (start && end) {
+				filters.push({
+					field: "transaction_date",
+					operation: "between",
+					value: [start, end + " 23:59:59"],
+				});
+			} else if (start) {
+				filters.push({
+					field: "transaction_date",
+					operation: "from",
+					value: start,
+				});
+			} else if (end) {
+				filters.push({
+					field: "transaction_date",
+					operation: "to",
+					value: end + " 23:59:59",
+				});
+			}
+
 			const res = await db.rpc("get_transaction_by_category", {
 				params: {
 					user_id: authData?.user.id,
 					organization_id: authData?.session?.activeOrganizationId,
-					filters: serializeFilterStack(filterStack),
+					filters: filters,
 				},
 			});
 			if (res.error) throw res.error;

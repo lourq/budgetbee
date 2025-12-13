@@ -1,69 +1,40 @@
 import { cn } from "@/lib/utils";
-import { cva, type VariantProps } from "class-variance-authority";
+import { cva } from "class-variance-authority";
+import React from "react";
 import { Badge } from "./ui/badge";
 
 const statusBadgeVariants = cva("", {
 	variants: {
-		variant: {
-			outline: "",
-			primary: "",
-			secondary: "",
-			ghost: "border-transparent bg-transparent hover:bg-accent text-foreground",
+		status: {
+			paid: "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-400 hover:bg-emerald-100 dark:hover:bg-emerald-900/30 border-emerald-200 dark:border-emerald-800",
+			pending:
+				"bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-400 hover:bg-amber-100 dark:hover:bg-amber-900/30 border-amber-200 dark:border-amber-800",
+			overdue:
+				"bg-rose-100 text-rose-800 dark:bg-rose-900/30 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-900/30 border-rose-200 dark:border-rose-800",
+			draft: "bg-gray-100 text-gray-800 dark:bg-gray-900/30 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-900/30 border-gray-200 dark:border-gray-800",
 		},
 	},
 	defaultVariants: {
-		variant: "outline",
+		status: "pending",
 	},
 });
 
-export interface StatusBadgeProps
-	extends VariantProps<typeof statusBadgeVariants> {
-	status: string;
-	className?: string;
-}
+export type StatusBadgeProps = {
+	status: "paid" | "pending" | "overdue";
+};
 
-export function StatusBadge({ status, variant, className }: StatusBadgeProps) {
-	const statusMap: Record<
-		string,
-		{
-			color: string;
-			title: string;
-		}
-	> = {
-		paid: {
-			color: "bg-emerald-500",
-			title: "Paid",
-		},
-		pending: {
-			color: "bg-amber-500",
-			title: "Pending",
-		},
-		overdue: {
-			color: "bg-red-500",
-			title: "Overdue",
-		},
-	};
-
+export function StatusBadge({ status }: StatusBadgeProps) {
 	const baseBadgeVariant =
-		variant === "primary" ? "default"
-		: variant === "secondary" ? "secondary"
-		: "outline";
+		status === "paid" || status === "overdue" ? "outline" : "outline";
 
 	return (
 		<Badge
 			variant={baseBadgeVariant}
 			className={cn(
-				"gap-1.5 rounded-full",
-				statusBadgeVariants({ variant }),
-				className,
+				"capitalize shadow-none",
+				statusBadgeVariants({ status }),
 			)}>
-			<span
-				className={cn(
-					"size-1.5 rounded-full",
-					statusMap[status]?.color,
-				)}
-				aria-hidden="true"></span>
-			{statusMap[status]?.title}
+			{status}
 		</Badge>
 	);
 }
