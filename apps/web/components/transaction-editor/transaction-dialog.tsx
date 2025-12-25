@@ -36,7 +36,7 @@ import React from "react";
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 import z from "zod";
-import { Kbd } from "../ui/kbd";
+import { Kbd } from "@budgetbee/ui/core/kbd";
 import { CurrencyPicker } from "./currency-picker";
 import { StatusPicker } from "./status-picker";
 

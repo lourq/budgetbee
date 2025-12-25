@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import { useMemo, useState } from "react";
 import { cn } from "../lib/cn";
-import { buttonVariants } from "./ui/button";
+import { buttonVariants } from "@budgetbee/ui/core/button";
 
 const cache = new Map<string, string>();
 

@@ -3,10 +3,9 @@
 	"version": "1.0.6",
 	"private": true,
 	"scripts": {
-		"dev": "next dev -p 3000",
-		"build": "next build --no-lint",
-		"start": "next start -p 3000",
-		"lint": "next lint",
+		"dev": "next dev --turbo -p 3000",
+		"build": "next build --turbo",
+		"start": "next start --turbo -p 3000",
 		"test": "vitest run",
 		"test:ui": "vitest --ui",
 		"test:coverage": "vitest run --coverage",
@@ -34,9 +33,9 @@
 		"analyze:bundle": "ANALYZE=true npm run build"
 	},
 	"dependencies": {
+		"@budgetbee/billing": "workspace:*",
 		"@budgetbee/core": "workspace:*",
 		"@budgetbee/ui": "workspace:*",
-		"@budgetbee/billing": "workspace:*",
 		"@hono/zod-validator": "^0.5.0",
 		"@hookform/resolvers": "^5.2.1",
 		"@next/third-parties": "^15.3.1",
@@ -66,6 +65,7 @@
 		"next-mdx-remote": "^5.0.0",
 		"next-themes": "^0.4.6",
 		"nuqs": "^2.4.3",
+		"pg": "^8.16.3",
 		"postcss": "^8.5.3",
 		"react": "^19.1.0",
 		"react-day-picker": "^9.11.0",
