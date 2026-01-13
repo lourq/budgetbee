@@ -99,6 +99,11 @@ export function CategoriesPieChart() {
 
 	const [activeIdx, setActiveIdx] = React.useState<number | null>(null);
 
+	const truncateName = (name: string, maxLength: number = 12) => {
+		if (name.length <= maxLength) return name;
+		return name.slice(0, maxLength) + "...";
+	};
+
 	const label = React.useCallback(
 		({ cx, cy, midAngle, outerRadius, percent, name }: PieLabelProps) => {
 			if (percent < 0.02) return <></>;
@@ -116,7 +121,7 @@ export function CategoriesPieChart() {
 					dominantBaseline="central"
 					className="text-xs font-medium"
 					style={{ transition: "none" }}>
-					{`${name} ${(percent * 100).toFixed(0)}%`}
+					{`${truncateName(name)} ${(percent * 100).toFixed(0)}%`}
 				</text>
 			);
 		},
